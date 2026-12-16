@@ -634,7 +634,16 @@ document.getElementById('y').textContent = new Date().getFullYear();
 /* HL Transcriber: metti qui l'ID del video YouTube dello spot (la parte dopo v= o dopo youtu.be/) */
 var TR_VIDEO_ID='765CHgVVAtg';
 /* se si arriva da un link con #transcriber (es. dal Tool), scorre alla sezione dopo che la pagina ha finito di comporsi */
-window.addEventListener('load',function(){if(location.hash==='#transcriber'){var t=document.getElementById('transcriber');if(t)setTimeout(function(){window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'instant'});},80);}});
+(function(){
+ if(location.hash!=='#transcriber')return;
+ var t=document.getElementById('transcriber'),on=true,ro=null;if(!t)return;
+ function vai(){if(!on)return;var y=t.getBoundingClientRect().top-80;if(Math.abs(y)>2)window.scrollTo({top:y+window.scrollY,behavior:'instant'});}
+ /* sul telefono i blocchi sopra cambiano altezza mentre si caricano: resta sulla sezione finche' la pagina si assesta, molla al primo tocco */
+ function stop(){on=false;if(ro)ro.disconnect();}
+ ['wheel','touchstart','pointerdown','keydown'].forEach(function(e){window.addEventListener(e,stop,{passive:true,once:true});});
+ if('ResizeObserver' in window){ro=new ResizeObserver(vai);ro.observe(document.body);}
+ window.addEventListener('load',function(){vai();[80,400,1000,2000,3500].forEach(function(ms){setTimeout(vai,ms);});setTimeout(stop,6000);});
+})();
 (function(){var box=document.getElementById('trVideo'),btn=document.getElementById('trPlay');if(!box)return;
  if(!TR_VIDEO_ID){box.classList.add('no-id');return;}
  btn.addEventListener('click',function(){box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+TR_VIDEO_ID+'?autoplay=1&rel=0&playsinline=1" title="HL Transcriber" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';});
