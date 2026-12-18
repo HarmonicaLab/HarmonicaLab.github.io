@@ -563,14 +563,14 @@ const pdfBox = `<div class="inc"><svg width="26" height="30" viewBox="0 0 26 30"
 const tiers = [
   {c:"t-fan", top:"HARMONICA LAB", name:"FAN", price:"4,99 €", items:[
     ["Badge fedeltà esclusivo"],["Emoji personalizzate HL"],["Chat live e chat room riservate agli abbonati"],
-    ["Risposta prioritaria ai commenti"],["Accesso in anteprima ai nuovi video"],["Harmonica Lab Trascribe","trascrizioni e tablature base"]]},
+    ["Risposta prioritaria ai commenti"],["Accesso in anteprima ai nuovi video"],["Harmonica Lab Tool Pro","la tablatura si scrive mentre suoni, loop, cambio tonalità"]]},
   {c:"t-aca rec", top:"HL HARMONICA", name:"ACADEMY", price:"9,99 €", prev:true, items:[
     ["Video corso Armonica Facile","principianti"],["Video corso Armonica Facile","intermedi"],
     ["Live streaming riservati agli abbonati","Q&A, lezioni, jam"],["Video riservati agli abbonati","tutorial, riff, tecniche"],
-    ["Harmonica Lab Trascriber Tool","trascrizioni avanzate e loop"]]},
+    ["Harmonica Lab Tool Pro","la tablatura si scrive mentre suoni, loop, cambio tonalità"]]},
   {c:"t-blu", top:"HL BLUES", name:"ACADEMY", price:"14,99 €", prev:true, items:[
     ["Video corso Bending","tecnica completa"],["Video corso Tongue Blocking","tecnica completa"],
-    ["Risposta prioritaria ai commenti"],["Harmonica Lab Trascriber Tool Pro","trascrizioni, loop, cambio tonalità"],
+    ["Risposta prioritaria ai commenti"],["Harmonica Lab Tool Pro","la tablatura si scrive mentre suoni, loop, cambio tonalità"],
     ["Contenuti esclusivi avanzati","overblow, overdraw, effetti, stili"],["Sessioni live esclusive","masterclass, workshop, feedback"]]}
 ];
 document.getElementById('tiers').innerHTML = tiers.map(t=>`<article class="tier ${t.c}"><header>${t.c.includes('rec')?'<span class="badge">★ Consigliato</span>':''}<small>${t.top}</small><b>${t.name}</b></header><div class="pill">${t.price}<small>/mese</small></div><ul>${t.items.map(i=>`<li>${i[0]}${i[1]?`<span>${i[1]}</span>`:''}</li>`).join('')}${t.prev?'<li class="prev">Tutti i vantaggi del livello precedente</li>':''}</ul>${pdfBox}<a class="btn" href="${join}">Scegli ${t.name==='FAN'?'Fan':t.top==='HL BLUES'?'Blues Academy':'Academy'}</a></article>`).join('');
@@ -581,8 +581,8 @@ const ic = {
 };
 const tools = [
   {n:"Harmonica Tool", tag:"Gratuito", d:"Riconoscimento dell'intonazione in tempo reale, mappa delle note e dei bending, selettore di scala e circolo delle quinte.", u:"https://harmonicalab.github.io/harmonica/", i:"pitch"},
-  {n:"HL Transcriber", tag:"Solo abbonati", lock:true, d:"Suoni e lui scrive la tablatura: fori, soffiati, aspirati e bending, con battute, esportazione e sessioni salvate.", i:"tab",
-   lv:[["Fan","trascrizioni e tablature base"],["Academy","trascrizioni avanzate e loop"],["Blues Academy","versione Pro, con cambio di tonalità"]]}
+  {n:"Harmonica Lab Tool Pro", tag:"Solo abbonati", lock:true, d:"Suoni e lui scrive la tablatura: fori, soffiati, aspirati e bending, con battute, esportazione e sessioni salvate.", i:"tab",
+   lv:[["Da 4,99 € al mese","incluso in tutti gli abbonamenti: Fan, Academy e Blues Academy"]]}
 ];
 document.getElementById('tools').innerHTML = tools.map(t=>`<div class="card glass tool${t.lock?' locked':''}"><div class="tool-top"><div class="ico">${ic[t.i]}</div><span class="tag ${t.lock?'tag-lock':'tag-free'}">${t.lock?'<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M3.3 6V4.3a2.7 2.7 0 015.4 0V6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>':''}${t.tag}</span></div><h3>${t.n}</h3><p>${t.d}</p>${t.lock?`<ul class="lv">${t.lv.map(l=>`<li><b>${l[0]}</b> · ${l[1]}</li>`).join('')}</ul><a class="btn b-ink" style="align-self:flex-start" href="#academy">Sbloccalo con l'Academy</a>`:`<code>${t.u.replace('https://','')}</code><a class="btn b-gold" style="align-self:flex-start" href="${t.u}">Apri il tool</a>`}</div>`).join('');
 
